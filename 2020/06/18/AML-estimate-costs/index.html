@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>Azure Machine Learning のコスト見積もりについて | Japan Machine Learning Support Blog</title>
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="120x120" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://japan-ai-support-blogs.github.io/ml-blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/ml-blog/atom.xml" title="Japan Machine Learning Support Blog" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Azure Machine Learning のコスト見積もりについて、参考となる情報を紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Azure Machine Learning のコスト見積もりについて">
+<meta property="og:url" content="https://japan-ai-support-blogs.github.io/ml-blog/2020/06/18/AML-estimate-costs/index.html">
+<meta property="og:site_name" content="Japan Machine Learning Support Blog">
+<meta property="og:description" content="Azure Machine Learning のコスト見積もりについて、参考となる情報を紹介します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://japan-ai-support-blogs.github.io/ml-blog/images/AML-estimate-costs/support-request-for-billing.png">
+<meta property="article:published_time" content="2020-06-18T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.446Z">
+<meta property="article:author" content="jpmlblog">
+<meta property="article:tag" content="価格">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://japan-ai-support-blogs.github.io/ml-blog/images/AML-estimate-costs/support-request-for-billing.png">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/ml-blog/style.css">
+
+<link rel="stylesheet" href="/ml-blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  
+
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/ml-blog/' >
+				Japan Machine Learning Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/ml-blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/ml-blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' target="_blank" rel="noopener" href='https://japan-ai-support-blogs.github.io/ai-blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/ml-blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/ml-blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a target="_blank" rel="noopener" href="https://japan-ai-support-blogs.github.io/ai-blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a target="_blank" rel="noopener" href="https://japan-ai-support-blogs.github.io/ai-blog/security/" data-security-index>一覧</a>
+      <a target="_blank" rel="noopener" href="https://japan-ai-support-blogs.github.io/ai-blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-26T15:14:27.022Z",
+  "indexUrl": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+  "indexUrls": {
+    "ja": "https://japan-ai-support-blogs.github.io/ai-blog/security/",
+    "en": "https://japan-ai-support-blogs.github.io/ai-blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, Azure AI Search, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://japan-ai-support-blogs.github.io/ai-blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/ml-blog/security-assets/rules.js"></script>
+<script defer src="/ml-blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        <article id="post-AML-estimate-costs"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/ml-blog/2020/06/18/AML-estimate-costs/">
+    	Azure Machine Learning のコスト見積もりについて
+    </a>
+  </h2>
+	<time>
+	  6月 18, 2020
+	</time>
+	
+    
+    <div class='cats'>
+        <a href="/ml-blog/categories/Azure-Machine-Learning/">Azure Machine Learning</a>
+    </div>
+
+	</section>
+	
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%82%B3%E3%82%B9%E3%83%88%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E4%BE%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span class="toc-number">1.</span> <span class="toc-text">コスト見積もり例について</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9"><span class="toc-number">1.1</span> <span class="toc-text">コンピューティング インスタンス</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-%E3%82%AF%E3%83%A9%E3%82%B9%E3%82%BF%E3%83%BC"><span class="toc-number">1.2</span> <span class="toc-text">コンピューティング クラスター</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A8%E8%AB%96%E3%82%AF%E3%83%A9%E3%82%B9%E3%82%BF%E3%83%BC-Azure-Kubernetes-Service-AKS"><span class="toc-number">1.3</span> <span class="toc-text">推論クラスター (Azure Kubernetes Service, AKS)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Azure-Container-Instance-ACI"><span class="toc-number">1.4</span> <span class="toc-text">Azure Container Instance (ACI)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%81%8C%E9%9B%A3%E3%81%97%E3%81%84%E3%82%B3%E3%82%B9%E3%83%88%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span class="toc-number">2.</span> <span class="toc-text">見積もりが難しいコストについて</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%82%B5%E3%83%96-%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span class="toc-number">3.</span> <span class="toc-text">サブ リソースについて</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4"><span class="toc-number">4.</span> <span class="toc-text">ワークスペース削除</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B"><span class="toc-number">5.</span> <span class="toc-text">サービスの価格に関する問い合わせ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%81%AE%E4%BE%9D%E9%A0%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span class="toc-number">6.</span> <span class="toc-text">見積もりの依頼について</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>Azure Machine Learning のコスト見積もりについて、参考となる情報を紹介します。</p>
+<span id="more"></span>
+<br>
+
+<hr>
+<p>本記事では具体的なコストの見積もり例を紹介します。<br>コストの管理に関する基本的な考え方は、下記サイトの内容を参照ください。  </p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-plan-manage-cost">Azure Machine Learning のコストを計画して管理する</a>  </li>
+<li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-manage-optimize-cost">Azure Machine Learning のコストを管理して最適化する</a></li>
+</ul>
+<hr>
+<h2 id="コスト見積もり例について" data-numbered-heading><a href="#コスト見積もり例について" class="headerlink" title="コスト見積もり例について"></a><span class="heading-number">1.</span> コスト見積もり例について</h2><p>Azure Machine Learning のワークスペース自体には課金は発生しません。ワークスペースで作成したリソースに課金が発生します。  </p>
+<p>例えば、開発環境として使用する Azure Machine Learning コンピューティング インスタンスや、トレーニングの実行環境として使用する Azure Machine Learning コンピューティング クラスターは、稼働時間分が課金対象となります。また、作成したモデルをデプロイした場合、デプロイ先のサービスについても比較的大きな課金が発生します。参考に見積もり例を後述に紹介します。  </p>
+<p>※ ご利用方法によって試算より誤差が生じる場合がありますので、予めご留意ください。</p>
+<h3 id="コンピューティング-インスタンス" data-numbered-heading><a href="#コンピューティング-インスタンス" class="headerlink" title="コンピューティング インスタンス"></a><span class="heading-number">1.1</span> コンピューティング インスタンス</h3><p>開発環境として Azure Machine Learning コンピューティング インスタンス (東日本リージョン、STANDARD_DS3_V2) を 1 日 10 時間起動し、30 日間使用する場合の月額  </p>
+<p><font color="#FF0000"><strong>注意</strong><br>VM としての料金に加えて、下記 3 つのサービスに対して課金が発生いたします。これらの課金はコンピューティング インスタンスを停止していても継続されます。これらのサブ リソースが作成される理由については、”サブ リソースについて” セクションをご参照ください。  </p>
+<p>例 (東日本リージョン):  </p>
+<ul>
+<li>スタンダード ロード バランサー (約 2.8 [円&#x2F;時間])  </li>
+<li>スタンダード (静的) パブリック IP アドレス (約 0.56 [円&#x2F;時間])  </li>
+<li>マネージド ディスク p10 (約 2,539.04 [円&#x2F;月]<br>※ 30 [日&#x2F;月] の場合、約 3.5264 [円&#x2F;時間], 31 [日&#x2F;月] の場合、約 3.4127 [円&#x2F;時間])</li>
+</ul>
+<p>参考: <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-create-manage-compute-instance?tabs=python#manage">Azure Machine Learning コンピューティング インスタンスを作成して管理する</a>  </p>
+<blockquote>
+<p> コンピューティング インスタンスを停止すると、コンピューティング時間の課金は停止しますが、ディスク、パブリック IP、および Standard Load Balancer に対しては引き続き課金されます。<br></font></p>
+</blockquote>
+<p>(VM)<br><code>45.808 [円/時間] x 10 [時間/日] x 30 [日] = 13742.4 [円]</code>  </p>
+<p>(関連サービス ※ 30 [日&#x2F;月] の場合)<br><code>(2.8 + 0.56 + 3.5264 [円/時間]) x 24 [時間/日] x 30 [日] = 4958.208 [円]</code>  </p>
+<p>→ 合計 <code>13742.4 + 4958.208 = 18700.608 [円]</code>  </p>
+<ul>
+<li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-compute-target#supported-vm-series-and-sizes">サポートされている VM シリーズおよびサイズ</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/machine-learning/">Azure Machine Learning の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/load-balancer/">負荷分散 の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/ip-addresses/">IP アドレス の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/managed-disks/">Managed Disks の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=machine-learning-service">料金計算ツール (+Azure Machine Learning)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
+</ul>
+<h3 id="コンピューティング-クラスター" data-numbered-heading><a href="#コンピューティング-クラスター" class="headerlink" title="コンピューティング クラスター"></a><span class="heading-number">1.2</span> コンピューティング クラスター</h3><p>トレーニング ターゲットとして Azure Machine Learning コンピューティング クラスター (東日本リージョン、STANDARD_DS3_V2) を最小 0 ノード、最大 2 ノードで作成し、2 ノードで 1 日 4 時間、30 日間使用する場合の月額  </p>
+<p><font color="#FF0000"><strong>注意:</strong><br>VM としての料金に加えて、下記 3 つのサービスに対して課金が発生いたします。環境情報を維持しないといけないコンピューティング インスタンスとは異なり、停止している場合 (起動しているノード数が 0 の場合) には割り当てが完全に解除されるため、課金は停止します。これらのサブ リソースが作成される理由については、”サブ リソースについて” セクションをご参照ください。    </p>
+<p>例 (東日本リージョン):  </p>
+<ul>
+<li>スタンダード ロード バランサー (約 2.8 [円&#x2F;時間])  </li>
+<li>スタンダード (静的) パブリック IP アドレス (約 0.56 [円&#x2F;時間])  </li>
+<li>マネージド ディスク p10 (約 2,539.04 [円&#x2F;月]<br>※ 30 [日&#x2F;月] の場合、約 3.5264 [円&#x2F;時間], 31 [日&#x2F;月] の場合、約 3.4127 [円&#x2F;時間])</li>
+</ul>
+</font>
+
+<p>(VM)<br><code>45.808 [円/時間/ノード] x 2 [ノード] x 4 [時間/日] x 30 [日] = 10993.92 [円]</code>  </p>
+<p>(関連サービス ※ 30 [日&#x2F;月] の場合)<br><code>(2.8 + 0.56 + 3.5264 [円/時間]) x 4 [時間/日] x 30 [日] = 826.368 [円]</code>  </p>
+<p>→ 合計 <code>10993.92 + 826.368 = 11820.288 [円]</code>  </p>
+<ul>
+<li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-compute-target#supported-vm-series-and-sizes">サポートされている VM シリーズおよびサイズ</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/machine-learning/">Azure Machine Learning の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/batch/">Batch の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/load-balancer/">負荷分散 の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/ip-addresses/">IP アドレス の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/managed-disks/">Managed Disks の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=machine-learning-service">料金計算ツール (+Azure Machine Learning)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
+</ul>
+<h3 id="推論クラスター-Azure-Kubernetes-Service-AKS" data-numbered-heading><a href="#推論クラスター-Azure-Kubernetes-Service-AKS" class="headerlink" title="推論クラスター (Azure Kubernetes Service, AKS)"></a><span class="heading-number">1.3</span> 推論クラスター (Azure Kubernetes Service, AKS)</h3><p>推論用クラスターとして Azure Kubernetes Service の仮想マシン (東日本リージョン、STANDARD_DS12_V2) を 3 ノードで作成し、30 日間使用する場合の月額  </p>
+<blockquote>
+<p>注意:<br>コア数合計を 12 以上で作成する必要があります。  </p>
+</blockquote>
+<p>→ <code>51.408 [円/時間/ノード] x 3 [ノード] x 24 [時間/日] x 30 [日] = 111041.28 [円]</code></p>
+<ul>
+<li>参考サイト<br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/kubernetes-service/">Azure Kubernetes Service (AKS) の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=kubernetes-service">料金計算ツール (+Azure Kubernetes Service)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
+</ul>
+<h3 id="Azure-Container-Instance-ACI" data-numbered-heading><a href="#Azure-Container-Instance-ACI" class="headerlink" title="Azure Container Instance (ACI)"></a><span class="heading-number">1.4</span> Azure Container Instance (ACI)</h3><p>モデルを Azure Container Instance (vCPU 1、メモリ 1 GiB) にデプロイし、30 日間使用する場合の月額  </p>
+<blockquote>
+<p>注意:<br>Azure Machine Learning で ACI にモデルをデプロイする場合、指定したコンテナーに加えて azureml-fe-aci (それぞれ vCPU 0.1、メモリ 0.5 GiB) が作成されます。また、vCPU は小数点第一位で切り上げされて計上されます。また、メモリは小数点第二位で切り上げされて計上されます。  </p>
+</blockquote>
+<p>(vCPU)<br><code>0.0015743 [円/秒/vCPU] x 2 [vCPU] x 3600 [秒/時間] x 24 [時間/日] = 272.03904 [円/日]</code><br><code>272.03904 [円/日] x 30 [日] = 8161.1712 [円]</code>  </p>
+<p>(メモリ)<br><code>0.0001721 [円/秒/GiB] x 1.5 [Gib] x 3600 [秒/時間] x 24 [時間/日] = 22.30416 [円/日]</code><br><code>22.30416 [円/日] x 30 [日] = 669.1248 [円]</code>  </p>
+<p>→ 合計 <code>8161.1712 + 669.1248 = 8830.296 [円]</code></p>
+<ul>
+<li>参考サイト<br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/container-instances/">Container Instances の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=container-instances">料金計算ツール (+Container Instance)</a></li>
+</ul>
+<hr>
+<h2 id="見積もりが難しいコストについて" data-numbered-heading><a href="#見積もりが難しいコストについて" class="headerlink" title="見積もりが難しいコストについて"></a><span class="heading-number">2.</span> 見積もりが難しいコストについて</h2><p>上記に加えて以下リソースの課金が発生いたします。これらはご利用方法によって金額が大きく異なりますため、試算を含めた見積もりを例示することができません。一般的に上述の料金と比較して数パーセント程度の小さい金額となりますため、一定期間ご利用いただいた後、実際の課金額を基に見積もることをお勧めします。  </p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/container-registry/">Azure Container Registry Basic アカウント</a>  </li>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/storage/blobs/">Azure ブロック BLOB Storage (汎用 v2)</a>  </li>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/key-vault/">Key Vault</a>  </li>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/monitor/">Application Insights</a></li>
+</ul>
+<p>また、ワークスペースやストレージ等を仮想ネットワークに配置する場合、パブリック エンドポイントやプライベート DNS ゾーン、ロード バランサーの料金が追加で発生いたします。固定でかかる費用となりますので、こちらも一定期間ご利用いただい後、実際の課金額を基に見積もることをお勧めします。  </p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-network-security-overview">仮想ネットワークの分離とプライバシーの概要</a></li>
+</ul>
+<hr>
+<h2 id="サブ-リソースについて" data-numbered-heading><a href="#サブ-リソースについて" class="headerlink" title="サブ リソースについて"></a><span class="heading-number">3.</span> サブ リソースについて</h2><p>コンピューティング インスタンスおよびコンピューティング クラスターを作成すると、VM の料金に加えてネットワークに関連したリソースが併せて作成されます。これらは作成されたノードとの通信を維持するために使用され、課金の対象になります。  </p>
+<p>参考: <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-workspace#sub-resources">サブ リソース</a></p>
+<blockquote>
+<p>これらのサブ リソースは、AML ワークスペースで作成される主要なリソースです。</p>
+<ul>
+<li>VM: AML ワークスペースのコンピューティング能力を提供します。モデルのデプロイとトレーニングに不可欠な要素です。</li>
+<li>ロード バランサー: コンピューティング インスタンスおよびクラスターが停止している場合でもトラフィックを管理するために、コンピューティング インスタンスとコンピューティング クラスターごとにネットワーク ロード バランサーが作成されます。</li>
+<li>仮想ネットワーク: これらは、Azure リソースが互いに通信したり、インターネットやその他のオンプレミス ネットワークと通信したりするために役立ちます。</li>
+<li>帯域幅: リージョン間のすべてのアウトバウンド データ転送をカプセル化します。</li>
+</ul>
+</blockquote>
+<p>参考: <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-plan-manage-cost#costs-might-accrue-before-resource-deletion">リソースの削除前にコストが発生する可能性がある</a></p>
+<blockquote>
+<p>Azure portal 内で、または Azure CLI を使用して Azure Machine Learning ワークスペースを削除する前、ワークスペース内でアクティブに作業していない場合でも、次のサブ リソースは一般的なコストとして蓄積されます。 後でご自身の Azure Machine Learning ワークスペースに戻る予定がある場合、これらのリソースには引き続きコストが発生する可能性があります。    </p>
+<ul>
+<li>VM  </li>
+<li>Load Balancer  </li>
+<li>Virtual Network  </li>
+<li>帯域幅</li>
+</ul>
+<p>VM はそれぞれ、実行している時間ごとに課金されます。 コストは VM の仕様によって異なります。 実行中であっても、データセットに対してアクティブに動作していない VM については、ロード バランサー経由で課金されます。 コンピューティング インスタンスごとに、1 日あたり 1 つのロード バランサーに対して請求が発生します。 コンピューティング クラスターの 50 ノードごとに、1 つの Standard ロード バランサーが課金されます。 ロード バランサーあたりの課金額は 1 日あたり約 0.33 ドルです。 停止しているコンピューティング インスタンスとコンピューティング クラスターに対してロード バランサーのコストが発生するのを回避するには、コンピューティング リソースを削除します。 サブスクリプションごと、およびリージョンごとに 1 つの仮想ネットワークが課金されます。 仮想ネットワークは、複数のリージョンまたはサブスクリプションにまたがることはできません。 vNet 設定内でプライベート エンドポイントを設定しても、料金が発生することがあります。 帯域幅は使用量に基づいて課金されます。転送データが多いほど、料金は高くなります。</p>
+</blockquote>
+<hr>
+<h2 id="ワークスペース削除" data-numbered-heading><a href="#ワークスペース削除" class="headerlink" title="ワークスペース削除"></a><span class="heading-number">4.</span> ワークスペース削除</h2><p>Azure ポータルまたは Azure CLI で Azure Machine Learning ワークスペースを削除した後も、次のリソースは引き続き存在します。これらは削除されるまでコストが発生し続けます。  </p>
+<ul>
+<li>Azure Container Registry</li>
+<li>Azure Storage Account</li>
+<li>Key Vault</li>
+<li>Application Insights</li>
+</ul>
+<p>これらのリソースと共にワークスペースを削除するには、SDK を使用します。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ws.delete(delete_dependent_resources=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
+
+<p>ワークスペースに Azure Kubernetes Service (AKS) を作成する場合、またはワークスペースにコンピューティング リソースをアタッチする場合は、Azure ポータルで個別に削除する必要があります。</p>
+<ul>
+<li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-plan-manage-cost#costs-might-accrue-after-resource-deletion">リソースの削除後にコストが発生する可能性がある</a><br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-workspace#associated-resources">関連するリソース</a></li>
+</ul>
+<hr>
+<h2 id="サービスの価格に関する問い合わせ" data-numbered-heading><a href="#サービスの価格に関する問い合わせ" class="headerlink" title="サービスの価格に関する問い合わせ"></a><span class="heading-number">5.</span> サービスの価格に関する問い合わせ</h2><p>各サービスの価格に関するご質問 (Azure Machine Learning で発生する費用の内訳を知りたい、または発生したコストがどのリソースで消費しているか、など) は、弊社課金サポートで承っております。以下の画像を参考に、サポート リクエストを発行いただきお問い合わせください。  </p>
+<p><img src="https://japan-ai-support-blogs.github.io/ml-blog/images/AML-estimate-costs/support-request-for-billing.png" width=600px align="left"><br clear="left"></p>
+<hr>
+<h2 id="見積もりの依頼について" data-numbered-heading><a href="#見積もりの依頼について" class="headerlink" title="見積もりの依頼について"></a><span class="heading-number">6.</span> 見積もりの依頼について</h2><p>貴社ご利用方法における見積もりの回答が必要な場合、営業担当のタスクとして対応させていただいております。下記サイトを参考によりご依頼ください。  </p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/contact-sales/">Azure 価格について 1 対 1 でのガイダンスを受ける</a></li>
+<li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/overview/sales-number/">Azure 営業担当者に問い合わせる</a></li>
+</ul>
+<hr>
+<p><code>変更履歴</code><br><code>2020/06/18 created by Mochizuki</code><br><code>2020/11/12 modified by Mochizuki</code><br><code>2020/11/18 modified by Mochizuki</code><br><code>2020/11/27 modified by Mochizuki</code><br><code>2021/05/26 modified by Mochizuki</code><br><code>2021/06/07 modified by Mochizuki</code><br><code>2021/07/20 modified by Mochizuki</code><br><code>2021/07/28 modified by Mochizuki</code><br><code>2021/10/15 modified by Mochizuki</code> </p>
+<p>※ 本記事は 「<a href="https://japan-ai-support-blogs.github.io/ml-blog/2020/01/01/about-jpmlblog/">jpmlblog について</a>」 の留意事項に準じます。<br>※ 併せて 「<a href="https://japan-ai-support-blogs.github.io/ml-blog/">ホームページ</a>」 および 「<a href="https://japan-ai-support-blogs.github.io/ml-blog/archives/">記事一覧</a>」 もご参照いただければ幸いです。  </p>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/ml-blog/tags/%E4%BE%A1%E6%A0%BC/">価格</a>
+      
+	  </div>
+    
+		
+	
+		<div class="art-item-footer">
+				
+					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/ml-blog/2020/08/18/AML-deploy-aci-vnet/" rel="prev"  title="モデルを仮想ネットワーク上の Azure Container Instances (ACI) にデプロイする方法について">
+						モデルを仮想ネットワーク上の Azure Container Instances (ACI) にデプロイする方法について 
+					</a></span>
+				
+				
+					<span class="art-item-right">next：<a href="/ml-blog/2020/06/09/AMLSC-cannot-delete/" rel="next"  title="Azure Machine Learning Studio (Classic) ワークスペースを削除できない事象について">
+						Azure Machine Learning Studio (Classic) ワークスペースを削除できない事象について
+					</a><i class="icon icon-chevron-thin-right"></i></span>
+				
+		</div>
+	
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'Azure Machine Learning のコスト見積もりについて',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://japan-ai-support-blogs.github.io/ml-blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpmlblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Machine Learning サポート チームによって運営されております。</br></br>
+    Powered by: Azure Machine Learning サポート チーム (大貫、鈴木、マウイ)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ai-blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/iot-blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/ml-blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://japan-ai-support-blogs.github.io/wdk-blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/ml-blog/categories/Azure-Machine-Learning/"><div class='name'>Azure Machine Learning</div><div class='badget'>22</div></a></li>
+    
+        <li><a class="flat-box" href="/ml-blog/categories/Azure-Machine-Learning-Studio-Classic/"><div class='name'>Azure Machine Learning Studio (Classic)</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ml-blog/categories/Azure-Machine-Learning-Studio-Classic/"><div class='name'>Azure Machine Learning Studio (classic)</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/ml-blog/categories/Azure-Machine-Learning-%E5%85%A8%E8%88%AC/"><div class='name'>Azure Machine Learning 全般</div><div class='badget'>3</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/ml-blog/tags/AutoML/" style="font-size: 14px; color: #808080">AutoML</a> <a href="/ml-blog/tags/Automated-Machine-Learning/" style="font-size: 20px; color: #000">Automated Machine Learning</a> <a href="/ml-blog/tags/Azure-Container-Instances/" style="font-size: 14px; color: #808080">Azure Container Instances</a> <a href="/ml-blog/tags/Azure-Functions/" style="font-size: 20px; color: #000">Azure Functions</a> <a href="/ml-blog/tags/Azure-Machine-Learning/" style="font-size: 14px; color: #808080">Azure Machine Learning</a> <a href="/ml-blog/tags/Blob-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%83%BC/" style="font-size: 14px; color: #808080">Blob コンテナー</a> <a href="/ml-blog/tags/CLI/" style="font-size: 14px; color: #808080">CLI</a> <a href="/ml-blog/tags/Dataset/" style="font-size: 14px; color: #808080">Dataset</a> <a href="/ml-blog/tags/FAQ/" style="font-size: 14px; color: #808080">FAQ</a> <a href="/ml-blog/tags/Internet-Explorer-11/" style="font-size: 14px; color: #808080">Internet Explorer 11</a> <a href="/ml-blog/tags/Microsoft-Agent-Framework/" style="font-size: 14px; color: #808080">Microsoft Agent Framework</a> <a href="/ml-blog/tags/Microsoft-Foundry/" style="font-size: 14px; color: #808080">Microsoft Foundry</a> <a href="/ml-blog/tags/Notebook/" style="font-size: 14px; color: #808080">Notebook</a> <a href="/ml-blog/tags/Private-Endpoint/" style="font-size: 14px; color: #808080">Private Endpoint</a> <a href="/ml-blog/tags/Private-Link/" style="font-size: 14px; color: #808080">Private Link</a> <a href="/ml-blog/tags/SDK/" style="font-size: 14px; color: #808080">SDK</a> <a href="/ml-blog/tags/SDK-v2/" style="font-size: 14px; color: #808080">SDK v2</a> <a href="/ml-blog/tags/deprecate/" style="font-size: 20px; color: #000">deprecate</a> <a href="/ml-blog/tags/v1/" style="font-size: 20px; color: #000">v1</a> <a href="/ml-blog/tags/v2-API/" style="font-size: 14px; color: #808080">v2 API</a> <a href="/ml-blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14px; color: #808080">はじめに</a> <a href="/ml-blog/tags/%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9/" style="font-size: 14px; color: #808080">コンピューティング インスタンス</a> <a href="/ml-blog/tags/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E7%B5%82%E4%BA%86/" style="font-size: 14px; color: #808080">サービス終了</a> <a href="/ml-blog/tags/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/" style="font-size: 14px; color: #808080">デプロイ</a> <a href="/ml-blog/tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" style="font-size: 20px; color: #000">パイプライン</a> <a href="/ml-blog/tags/%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB/" style="font-size: 14px; color: #808080">ファイアウォール</a> <a href="/ml-blog/tags/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%85%B1%E6%9C%89/" style="font-size: 14px; color: #808080">ファイル共有</a> <a href="/ml-blog/tags/%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7/" style="font-size: 14px; color: #808080">プロキシ</a> <a href="/ml-blog/tags/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88-%E3%83%95%E3%83%AD%E3%83%BC/" style="font-size: 14px; color: #808080">プロンプト フロー</a> <a href="/ml-blog/tags/%E3%83%A2%E3%83%87%E3%83%AB-%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/" style="font-size: 14px; color: #808080">モデル デプロイ</a> <a href="/ml-blog/tags/%E3%83%A2%E3%83%87%E3%83%AB%E7%99%BB%E9%8C%B2/" style="font-size: 14px; color: #808080">モデル登録</a> <a href="/ml-blog/tags/%E3%83%A9%E3%82%A4%E3%83%95%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB/" style="font-size: 20px; color: #000">ライフサイクル</a> <a href="/ml-blog/tags/%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97/" style="font-size: 14px; color: #808080">リソースグループ</a> <a href="/ml-blog/tags/%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4/" style="font-size: 14px; color: #808080">リソース削除</a> <a href="/ml-blog/tags/%E4%BB%AE%E6%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF/" style="font-size: 20px; color: #000">仮想ネットワーク</a> <a href="/ml-blog/tags/%E4%BE%A1%E6%A0%BC/" style="font-size: 14px; color: #808080">価格</a> <a href="/ml-blog/tags/%E5%8F%82%E8%80%83%E6%83%85%E5%A0%B1/" style="font-size: 14px; color: #808080">参考情報</a> <a href="/ml-blog/tags/%E5%90%8D%E5%89%8D%E4%BB%98%E3%81%91%E8%A6%8F%E5%89%87/" style="font-size: 14px; color: #808080">名前付け規則</a> <a href="/ml-blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96%E6%89%8B%E9%A0%86/" style="font-size: 14px; color: #808080">情報採取手順</a> <a href="/ml-blog/tags/%E6%8E%A8%E8%AB%96/" style="font-size: 14px; color: #808080">推論</a> <a href="/ml-blog/tags/%E6%97%A5%E6%9C%AC%E8%AA%9E/" style="font-size: 14px; color: #808080">日本語</a> <a href="/ml-blog/tags/%E6%A8%A9%E9%99%90/" style="font-size: 14px; color: #808080">権限</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/ml-blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/ml-blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/ml-blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/ml-blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/ml-blog/js/search.js"></script>
+
+
+<script src="/ml-blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>

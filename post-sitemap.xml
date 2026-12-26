@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="sitemap.xsl"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog</loc>
+        <changefreq>daily</changefreq>
+        <priority>1</priority>
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/10/21/AML_example_pipeline_lifecycle/</loc>
+        <lastmod>2026-12-26T13:18:12.018Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2023/02/28/AML_example_pipeline_lifecycle_v2/</loc>
+        <lastmod>2026-12-26T13:18:12.018Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/08/31/Collectinfo_AzureConnection/</loc>
+        <lastmod>2026-12-26T13:18:12.016Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/06/09/AMLSC-cannot-delete/</loc>
+        <lastmod>2026-12-26T13:03:01.457Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/10/28/AML-use-behind-vnet/</loc>
+        <lastmod>2026-12-26T13:03:01.456Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/06/16/AML-storage-data-location/</loc>
+        <lastmod>2026-12-26T13:03:01.455Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/11/30/AML-scheduled-pipeline/</loc>
+        <lastmod>2026-12-26T13:03:01.454Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/08/25/AML-register-and-deploy-model/</loc>
+        <lastmod>2026-12-26T13:03:01.452Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/01/13/AML-model-inference/</loc>
+        <lastmod>2026-12-26T13:03:01.450Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/08/31/AML-IE11/</loc>
+        <lastmod>2026-12-26T13:03:01.448Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/09/24/AML-functions-autostop/</loc>
+        <lastmod>2026-12-26T13:03:01.447Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/06/18/AML-estimate-costs/</loc>
+        <lastmod>2026-12-26T13:03:01.446Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/08/18/AML-deploy-aci-vnet/</loc>
+        <lastmod>2026-12-26T13:03:01.445Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/12/24/AML-deep-learning-for-automl/</loc>
+        <lastmod>2026-12-26T13:03:01.444Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/10/19/AML-dataset-name/</loc>
+        <lastmod>2026-12-26T13:03:01.443Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/03/29/AML-cannot-use-notebook/</loc>
+        <lastmod>2026-12-26T13:03:01.442Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2023/04/13/AML-automl-issue/</loc>
+        <lastmod>2026-12-26T13:03:01.441Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2026/12/24/prompt-flow-retirement-agent-framework-migration/</loc>
+        <lastmod>2026-12-26T05:13:29.162Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/10/10/AML-network-allow-settings/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/04/06/AML-limitation-of-AutoML-concurrency/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/10/16/AML-resourcegroup-name/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2021/08/25/AMLSC-service-retirement/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2022/05/18/AML_available-using-the-v2-API/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2025/04/10/AML_deprecate-CLI-v1/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2025/04/10/AML_deprecate-SDK-v1/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/04/22/FAQ/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/04/22/reference-websites/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://japan-ai-support-blogs.github.io/ml-blog/2020/01/01/about-jpmlblog/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+</urlset>
+<!-- XML Sitemap generated by Hexo SEO Friendly Sitemap Generator -->
